@@ -1,4 +1,4 @@
-namespace StudyTracker;
+namespace StudyTracker.DAL.Entities;
 
 // enum — набор фиксированных вариантов. Номера задаём явно,
 // чтобы пользователь в меню вводил 1, 2 или 3
