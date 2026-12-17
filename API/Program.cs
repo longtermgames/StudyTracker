@@ -1,5 +1,7 @@
-using DAL.EntityFramework;          // ← НОВОЕ
-using Microsoft.EntityFrameworkCore; // ← НОВОЕ
+using Abstractions.Interfaces;
+using DAL.EntityFramework;
+using DAL.Repositories;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -7,9 +9,12 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 
-// ← НОВОЕ: подключаем базу данных
+// Подключаем базу данных
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+// Кто попросит IStudySessionRepository, получит StudySessionRepository
+builder.Services.AddScoped<IStudySessionRepository, StudySessionRepository>();
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
