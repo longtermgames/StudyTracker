@@ -2,6 +2,7 @@ using Abstractions.Interfaces;
 using DAL.EntityFramework;
 using DAL.Repositories;
 using Microsoft.EntityFrameworkCore;
+using BLL.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,6 +16,8 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 // Кто попросит IStudySessionRepository, получит StudySessionRepository
 builder.Services.AddScoped<IStudySessionRepository, StudySessionRepository>();
+
+builder.Services.AddScoped<IStudySessionService, StudySessionService>();
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
